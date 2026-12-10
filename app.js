@@ -283,9 +283,9 @@
       return;
     }
     const changed = trimmed !== todo.text;
+    if (changed) persist();
     todo.text = trimmed;
     editingId = null;
-    if (changed) persist();
     render('[data-id="' + cssEscape(id) + '"] [data-focus="edit-btn"]');
     if (changed) announce("Updated to “" + trimmed + "”.");
   }
@@ -313,7 +313,7 @@
     const count = todos.filter(function (todo) { return todo.done; }).length;
     if (!count) return;
     const editing = todos.find(function (todo) { return todo.id === editingId; });
-    todos = todos.filter(function (todo) { return !todo.done; });
+    todos = visibleTodos().filter(function (todo) { return !todo.done; });
     if (editing && editing.done) editingId = null;
     persist();
     render("#new-todo");
