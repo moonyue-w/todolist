@@ -8,6 +8,7 @@
     empty: document.querySelector("#empty"),
     summary: document.querySelector("#summary"),
     clear: document.querySelector("#clear-done"),
+    exportCsv: document.querySelector("#export-csv"),
     status: document.querySelector("#status"),
     saveNote: document.querySelector("#save-note"),
     filters: Array.from(document.querySelectorAll("[data-filter]")),
@@ -309,6 +310,30 @@
     announce("Deleted “" + removed.text + "”.");
   }
 
+  function downloadCsv(filename, csv) {
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
+  function exportCsv() {
+    const csv = todosToCsv(todos);
+    downloadCsv("todos.csv", csv);
+    const count = todos.length;
+    if (count === 0) announce("Exported an empty list.");
+    else if (count === 1) announce("Exported 1 task.");
+    else announce("Exported " + count + " tasks.");
+  }
+
   function clearDone() {
     const count = todos.filter(function (todo) { return todo.done; }).length;
     if (!count) return;
@@ -339,6 +364,7 @@
   });
 
   els.clear.addEventListener("click", clearDone);
+  els.exportCsv.addEventListener("click", exportCsv);
 
   window.addEventListener("storage", function (event) {
     if (event.key !== STORAGE_KEY) return;

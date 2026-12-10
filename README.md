@@ -22,6 +22,13 @@ Then go to [http://localhost:8080](http://localhost:8080).
 - Delete a task
 - Show all tasks, only active ones, or only finished ones
 - Clear finished tasks
+- Export the full list as a CSV file (`todos.csv`). The file has a `text,done` header. `done` is `true` or `false`. The current filter does not limit the export.
 - Refresh the page — the list is still there
 
 Tasks are stored in this browser’s local storage for this page. Clearing the site’s data removes them.
+
+## Tests
+
+```bash
+node --test
+```

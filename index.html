@@ -34,7 +34,10 @@
         <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
         <button type="button" class="filter" data-filter="done" aria-pressed="false">Done</button>
       </div>
-      <button type="button" id="clear-done" class="ghost" hidden>Clear done</button>
+      <div class="toolbar-actions">
+        <button type="button" id="export-csv" class="ghost" aria-label="Export all tasks as CSV">Export CSV</button>
+        <button type="button" id="clear-done" class="ghost" hidden>Clear done</button>
+      </div>
     </div>
 
     <ul id="list" class="list" aria-label="Tasks"></ul>
@@ -45,6 +48,7 @@
   <noscript>
     <p class="noscript">This todo list needs JavaScript.</p>
   </noscript>
+  <script src="csv.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
