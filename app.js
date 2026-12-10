@@ -245,7 +245,7 @@
   function addTodo(text) {
     const trimmed = text.trim();
     if (!trimmed) return false;
-    todos.push({ id: createId(), text: trimmed, done: false });
+    todos.unshift({ id: createId(), text: trimmed, done: false });
     if (filter === "done") filter = "all";
     persist();
     render("#new-todo");

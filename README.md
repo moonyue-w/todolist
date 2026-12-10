@@ -16,7 +16,7 @@ Then go to [http://localhost:8080](http://localhost:8080).
 
 ## What you can do
 
-- Add a task
+- Add a task — the newest task appears at the top
 - Mark it done or not done
 - Edit the text
 - Delete a task
@@ -24,4 +24,10 @@ Then go to [http://localhost:8080](http://localhost:8080).
 - Clear finished tasks
 - Refresh the page — the list is still there
 
-Tasks are stored in this browser’s local storage for this page. Clearing the site’s data removes them.
+Tasks are stored in this browser’s local storage for this page, in the same order they appear. A refresh keeps that order. Clearing the site’s data removes them.
+
+## Tests
+
+```bash
+npm test
+```
