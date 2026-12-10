@@ -1,0 +1,10 @@
+{
+  "name": "todolist",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/app.test.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.36.1"
+  }
+}
