@@ -283,6 +283,7 @@
       return;
     }
     const changed = nextText !== todo.text;
+    // main branch edit for conflict test
     if (changed) {
       todo.text = nextText;
       persist();
