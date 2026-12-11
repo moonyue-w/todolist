@@ -143,6 +143,41 @@ test("saving an edit persists the new text across reload", { timeout: 60000 }, a
   });
 });
 
+test("saving an empty edit keeps the original text", { timeout: 60000 }, async function () {
+  await withPage(async function (page) {
+    await addTask(page, "Buy milk");
+    await page.click('button[aria-label="Edit: Buy milk"]');
+    const editor = await page.waitForSelector(".edit-input");
+    await editor.evaluate(function (el) {
+      el.value = "";
+    });
+    const save = await page.evaluateHandle(function () {
+      return Array.from(document.querySelectorAll("button")).find(function (button) {
+        return button.textContent === "Save";
+      });
+    });
+    await save.asElement().click();
+
+    await page.waitForFunction(function () {
+      return document.querySelector("#status").textContent === "Task text can’t be empty.";
+    });
+    const stillEditing = await page.$eval(".edit-input", function (el) {
+      return el.value;
+    });
+    assert.equal(stillEditing, "");
+    assert.deepEqual(storedSummary(await storedTodos(page)), [
+      { text: "Buy milk", done: false },
+    ]);
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".text");
+    assert.deepEqual(storedSummary(await storedTodos(page)), [
+      { text: "Buy milk", done: false },
+    ]);
+    assert.deepEqual(await visibleTexts(page), ["Buy milk"]);
+  });
+});
+
 test(
   "Clear done on the Done filter removes finished tasks and keeps active ones",
   { timeout: 60000 },

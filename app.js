@@ -275,21 +275,21 @@
   function saveEdit(id, value) {
     const todo = todos.find(function (item) { return item.id === id; });
     if (!todo || editingId !== id) return;
-    const trimmed = value.trim();
-    if (!trimmed) {
+    const nextText = value.trim();
+    if (!nextText) {
       announce("Task text can’t be empty.");
       const field = document.querySelector('[data-id="' + cssEscape(id) + '"] .edit-input');
       if (field) field.focus();
       return;
     }
-    const changed = trimmed !== todo.text;
+    const changed = nextText !== todo.text;
     if (changed) {
-      todo.text = trimmed;
+      todo.text = nextText;
       persist();
     }
     editingId = null;
     render('[data-id="' + cssEscape(id) + '"] [data-focus="edit-btn"]');
-    if (changed) announce("Updated to “" + trimmed + "”.");
+    if (changed) announce("Updated to “" + nextText + "”.");
   }
 
   function cancelEdit(id) {
