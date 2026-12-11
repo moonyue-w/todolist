@@ -283,6 +283,7 @@
       return;
     }
     const changed = trimmed !== todo.text;
+    // main branch edit for conflict test
     if (changed) persist();
     todo.text = trimmed;
     editingId = null;
